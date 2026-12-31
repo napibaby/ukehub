@@ -1,14 +1,15 @@
 :root {
-  --primary: #ef6c00;
-  --primary-dark: #d45b00;
-  --accent: #1e6091;
-  --bg: #fffaf5;
+  --primary: #6d8fb0;
+  --primary-dark: #45688a;
+  --accent: #2b5876;
+  --bg: #f6f8fa;
   --surface: #ffffff;
-  --text: #22262a;
-  --muted: #5a646e;
-  --border: #ebe3da;
+  --text: #222a32;
+  --muted: #586675;
+  --border: #dce4ec;
+  --soft-tint: #e6eef5;
   --radius: 14px;
-  --shadow: 0 8px 24px rgba(34, 38, 42, 0.07);
+  --shadow: 0 8px 24px rgba(34, 42, 50, 0.06);
 }
 
 * {
@@ -74,8 +75,8 @@ header {
 }
 
 .brand-badge {
-  background: var(--primary);
-  color: #fff;
+  background: var(--primary-dark);
+  color: #ffffff;
   width: 34px;
   height: 34px;
   border-radius: 50%;
@@ -101,13 +102,13 @@ nav a {
 
 nav a:hover,
 nav a.active {
-  background: #fff0e3;
+  background: var(--soft-tint);
   color: var(--primary-dark);
   text-decoration: none;
 }
 
 .hero {
-  background: linear-gradient(135deg, #ef6c00 0%, #f5923e 100%);
+  background: linear-gradient(135deg, #6d8fb0 0%, #8aa7c2 100%);
   color: #ffffff;
   padding: 2.75rem 0;
   text-align: center;
@@ -117,6 +118,7 @@ nav a.active {
   font-size: clamp(2rem, 4.5vw, 2.9rem);
   line-height: 1.15;
   margin: 0;
+  text-shadow: 0 1px 2px rgba(24, 38, 52, 0.25);
 }
 
 .hero p {
@@ -142,12 +144,12 @@ nav a.active {
 }
 
 .btn-orange {
-  background: var(--primary);
+  background: var(--primary-dark);
   color: #ffffff;
 }
 
 .btn-orange:hover {
-  background: var(--primary-dark);
+  background: #35526e;
 }
 
 main {
@@ -240,7 +242,7 @@ main {
 }
 
 .mini-card {
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 1.25rem;
@@ -253,7 +255,7 @@ main {
 
 .tag {
   display: inline-block;
-  background: #fff0e3;
+  background: var(--soft-tint);
   color: var(--primary-dark);
   font-size: 0.8rem;
   font-weight: 700;
@@ -274,7 +276,7 @@ main {
   padding: 0.42rem 0.8rem;
   border-radius: 8px;
   border: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--bg);
   font-size: 0.9rem;
   font-weight: 600;
 }
@@ -344,20 +346,20 @@ ul.clean-list li::before {
   content: "♫";
   position: absolute;
   left: 0;
-  color: var(--primary);
+  color: var(--primary-dark);
   font-weight: bold;
 }
 
 footer {
-  background: #22262a;
-  color: #d8dee4;
+  background: #1d2935;
+  color: #d6e0e8;
   padding: 1.75rem 0;
   text-align: center;
   font-size: 0.92rem;
 }
 
 footer a {
-  color: #ffb77a;
+  color: #b8d1e8;
 }
 
 .footer-links {
