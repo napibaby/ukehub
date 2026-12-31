@@ -6,7 +6,7 @@
     <title>Melbourne Ukulele Community | Free Weekly Sessions</title>
     <meta
       name="description"
-      content="Free, beginner-friendly ukulele community meeting three times a week in Kensington, Melbourne and online via Zoom."
+      content="Free, beginner-friendly ukulele community meeting three times a week in Kensington, Melbourne and online."
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -20,6 +20,7 @@
         <nav aria-label="Main navigation">
           <a href="index.html" class="active">Calendar</a>
           <a href="about.html">About</a>
+          <a href="book.html">The Book</a>
           <a href="contact.html">Contact &amp; Links</a>
         </nav>
       </div>
@@ -27,42 +28,42 @@
 
     <section class="hero">
       <div class="container">
-        <h1>Music is Medicine for the Soul</h1>
-        <p>
-          A free, beginner-friendly ukulele community playing songs from the
-          1920s to the 2020s. Join us three times a week—in person in Kensington
-          or online from anywhere.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#schedule">View Session Calendar</a>
-          <a
-            class="btn btn-outline"
-            href="https://youtube.com/@MelbourneUkuleleCommunity"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Watch Play-Alongs on YouTube
-          </a>
-        </div>
+        <h1>everybody can make music</h1>
       </div>
     </section>
 
     <main class="container">
-      <!-- Calendar Front and Centre -->
       <section id="schedule" class="card">
         <div class="calendar-header">
           <div>
             <h2>Upcoming Sessions Calendar</h2>
             <p class="muted">
-              Times shown in Melbourne time (AEST/AEDT). Click any session for
-              details.
+              Agenda view of upcoming in-person and online sessions.
             </p>
           </div>
-          <a class="btn btn-orange" href="contact.html">How to Join</a>
+          <div class="tz-control">
+            <label for="timezone-select">
+              Choose your time zone to update the calendar below:
+            </label>
+            <select id="timezone-select" aria-label="Calendar time zone">
+              <option value="Australia/Melbourne" selected>Melbourne (Australia/Melbourne)</option>
+              <option value="Pacific/Auckland">Auckland (Pacific/Auckland)</option>
+              <option value="Australia/Sydney">Sydney (Australia/Sydney)</option>
+              <option value="Australia/Brisbane">Brisbane (Australia/Brisbane)</option>
+              <option value="Australia/Perth">Perth (Australia/Perth)</option>
+              <option value="Asia/Tokyo">Tokyo (Asia/Tokyo)</option>
+              <option value="Europe/London">London (Europe/London)</option>
+              <option value="Europe/Berlin">Berlin / Paris (Europe/Berlin)</option>
+              <option value="America/New_York">New York (America/New_York)</option>
+              <option value="America/Los_Angeles">Los Angeles (America/Los_Angeles)</option>
+              <option value="UTC">UTC</option>
+            </select>
+          </div>
         </div>
 
         <div class="calendar-frame">
           <iframe
+            id="gcal-iframe"
             title="Melbourne Ukulele Community Session Calendar"
             src="https://calendar.google.com/calendar/embed?height=600&wkst=1&ctz=Australia%2FMelbourne&showPrint=0&mode=AGENDA&src=NzU4ZDhmZjYxY2Q0NmE1OWI5Y2Y5OTMxZjEyYjA4MjVkMzY1ZWJmYjE1ZDIyZTE4N2E5MTg1ZmY3YWVkNTkxMkBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&color=%23ef6c00"
             frameborder="0"
@@ -71,14 +72,13 @@
         </div>
       </section>
 
-      <!-- Quick Highlights -->
-      <section class="grid-3">
+      <section class="grid-4">
         <div class="mini-card">
           <span class="tag">3 Sessions Weekly</span>
           <h3>In-Person &amp; Online</h3>
           <p>
             One relaxed weekday in-person meetup in Kensington (3 km from
-            Melbourne CBD) plus two online Zoom play-alongs every week.
+            Melbourne CBD) plus two online play-alongs every week.
           </p>
         </div>
         <div class="mini-card">
@@ -97,6 +97,20 @@
             3-chord classics to Beatles hits and strumming tutorials.
           </p>
         </div>
+        <div class="mini-card">
+          <span class="tag">Beginner Guide</span>
+          <h3>Book Recommendation</h3>
+          <p>
+            Want more detail? Get Fi's best-selling ukulele book from Amazon.
+            <a
+              href="https://www.amazon.com/dp/0994195729"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              "The One Minute Ukulele Method"
+            </a>.
+          </p>
+        </div>
       </section>
     </main>
 
@@ -105,6 +119,7 @@
         <div class="footer-links">
           <a href="index.html">Calendar</a>
           <a href="about.html">About</a>
+          <a href="book.html">The Book</a>
           <a href="contact.html">Contact</a>
           <a
             href="https://www.facebook.com/melbourneukulelecommunity/"
@@ -124,5 +139,35 @@
         <p>© 2026 Melbourne Ukulele Community · Est. 2015 in Kensington, VIC</p>
       </div>
     </footer>
+
+    <script>
+      (function () {
+        const select = document.getElementById("timezone-select");
+        const iframe = document.getElementById("gcal-iframe");
+        const baseSrc =
+          "https://calendar.google.com/calendar/embed?height=600&wkst=1&showPrint=0&mode=AGENDA&src=NzU4ZDhmZjYxY2Q0NmE1OWI5Y2Y5OTMxZjEyYjA4MjVkMzY1ZWJmYjE1ZDIyZTE4N2E5MTg1ZmY3YWVkNTkxMkBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&color=%23ef6c00";
+
+        function setTimezone(tz) {
+          iframe.src = baseSrc + "&ctz=" + encodeURIComponent(tz);
+        }
+
+        const localTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        if (localTz) {
+          const exists = Array.from(select.options).some((o) => o.value === localTz);
+          if (!exists) {
+            const opt = document.createElement("option");
+            opt.value = localTz;
+            opt.textContent = "Your device (" + localTz + ")";
+            select.prepend(opt);
+          }
+          select.value = localTz;
+          setTimezone(localTz);
+        }
+
+        select.addEventListener("change", function () {
+          setTimezone(select.value);
+        });
+      })();
+    </script>
   </body>
 </html>
