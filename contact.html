@@ -6,7 +6,7 @@
     <title>Contact &amp; Links | Melbourne Ukulele Community</title>
     <meta
       name="description"
-      content="Connect with Melbourne Ukulele Community on Facebook, YouTube, Linktree, and Eventbrite."
+      content="Connect with Melbourne Ukulele Community on Facebook, YouTube, get the book, or send a message."
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -20,6 +20,7 @@
         <nav aria-label="Main navigation">
           <a href="index.html">Calendar</a>
           <a href="about.html">About</a>
+          <a href="book.html">The Book</a>
           <a href="contact.html" class="active">Contact &amp; Links</a>
         </nav>
       </div>
@@ -28,10 +29,7 @@
     <section class="hero">
       <div class="container">
         <h1>Connect With Us</h1>
-        <p>
-          Join our Facebook community, subscribe on YouTube, or check the
-          calendar for this week’s sessions.
-        </p>
+        <p>Join our community channels, grab the book, or send us a note.</p>
       </div>
     </section>
 
@@ -57,6 +55,25 @@
         </div>
 
         <div class="mini-card">
+          <span class="tag">Discussions &amp; Meetups</span>
+          <h3>Facebook Group</h3>
+          <p>
+            Swap tips, share song requests, and connect with members between
+            weekly sessions.
+          </p>
+          <p style="margin-top: 0.9rem">
+            <a
+              class="btn btn-orange"
+              href="https://www.facebook.com/groups/1861668134078990"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Join Facebook Group
+            </a>
+          </p>
+        </div>
+
+        <div class="mini-card">
           <span class="tag">Play-Alongs &amp; Tutorials</span>
           <h3>YouTube Channel</h3>
           <p>
@@ -76,52 +93,54 @@
         </div>
 
         <div class="mini-card">
-          <span class="tag">All Official Links</span>
-          <h3>Linktree Hub</h3>
-          <p>
-            Quick access to our Zoom sessions, Facebook Group discussions, book
-            link, and companion videos.
-          </p>
-          <p style="margin-top: 0.9rem">
-            <a
-              class="btn btn-orange"
-              href="https://linktr.ee/melbourneuke"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open Linktree
-            </a>
-          </p>
-        </div>
-
-        <div class="mini-card">
-          <span class="tag">In-Person Meetups</span>
-          <h3>Kensington, Melbourne</h3>
-          <p>
-            We meet once a week on weekdays after work in Kensington (3 km from
-            Melbourne CBD). Check our <a href="index.html">Calendar</a> for the
-            exact venue and time each week.
-          </p>
+          <span class="tag">Beginner Guide</span>
+          <h3>The One Minute Ukulele Method</h3>
+          <p>Order Fi's book from your local Amazon store:</p>
+          <div class="store-links">
+            <a href="https://www.amazon.com/dp/0994195729" target="_blank" rel="noopener noreferrer">Amazon USA</a>
+            <a href="https://www.amazon.co.uk/dp/0994195729" target="_blank" rel="noopener noreferrer">Amazon UK</a>
+            <a href="https://www.amazon.ca/dp/0994195729" target="_blank" rel="noopener noreferrer">Amazon Canada</a>
+            <a href="https://www.amazon.com.au/dp/0994195729" target="_blank" rel="noopener noreferrer">Amazon Australia</a>
+            <a href="https://www.amazon.de/dp/0994195729" target="_blank" rel="noopener noreferrer">Amazon Germany</a>
+            <a href="https://www.amazon.fr/dp/0994195729" target="_blank" rel="noopener noreferrer">Amazon France</a>
+            <a href="https://www.amazon.co.jp/dp/0994195729" target="_blank" rel="noopener noreferrer">Amazon Japan</a>
+          </div>
         </div>
       </section>
 
       <section class="card" style="margin-top: 1.75rem">
-        <h2>Quick FAQ</h2>
-        <ul class="clean-list">
-          <li>
-            <strong>How much does it cost?</strong> Nothing—all three weekly
-            sessions (in-person and online) are completely free.
-          </li>
-          <li>
-            <strong>Do I need experience?</strong> Not at all! Beginners are
-            warmly welcomed, and we play a mix of easy and challenging songs.
-          </li>
-          <li>
-            <strong>Where do I find session times and Zoom links?</strong>
-            Everything is listed on the
-            <a href="index.html">Session Calendar</a> on our home page.
-          </li>
-        </ul>
+        <h2>Send a Message</h2>
+        <p class="muted">
+          Your email address is never published on this site. Connect the form
+          action below to your free Formspree or Web3Forms endpoint (configured
+          in that dashboard to deliver to your inbox), with a hidden honeypot
+          field to filter bots.
+        </p>
+        <form
+          class="form-grid"
+          action="https://formspree.io/f/REPLACE_WITH_YOUR_FORM_ID"
+          method="POST"
+        >
+          <div class="hp-field" aria-hidden="true">
+            <label for="website">Website</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="name">Your Name</label>
+            <input id="name" name="name" type="text" required />
+          </div>
+          <div class="field">
+            <label for="email">Your Email (for replies)</label>
+            <input id="email" name="email" type="email" required />
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </div>
+          <div>
+            <button class="btn btn-orange" type="submit">Send Message</button>
+          </div>
+        </form>
       </section>
     </main>
 
@@ -130,6 +149,7 @@
         <div class="footer-links">
           <a href="index.html">Calendar</a>
           <a href="about.html">About</a>
+          <a href="book.html">The Book</a>
           <a href="contact.html">Contact</a>
           <a
             href="https://www.facebook.com/melbourneukulelecommunity/"
