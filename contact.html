@@ -108,22 +108,34 @@
         </div>
       </section>
 
-      <section class="card" style="margin-top: 1.75rem">
+    <section class="card" style="margin-top: 1.75rem">
         <h2>Send a Message</h2>
         <p class="muted">
-          Your email address is never published on this site. Connect the form
-          action below to your free Formspree or Web3Forms endpoint (configured
-          in that dashboard to deliver to your inbox), with a hidden honeypot
-          field to filter bots.
+          Have a question about our weekly sessions, online play-alongs, or
+          getting started on the ukulele? Send us a message below and we'll get
+          back to you soon.
         </p>
         <form
+          id="contact-form"
           class="form-grid"
-          action="https://formspree.io/f/REPLACE_WITH_YOUR_FORM_ID"
+          action="https://api.web3forms.com/submit"
           method="POST"
         >
+          <input
+            type="hidden"
+            name="access_key"
+            value="05ab71bf-ce80-4436-97c6-0c655caa5507"
+          />
           <div class="hp-field" aria-hidden="true">
-            <label for="website">Website</label>
-            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            <label for="botcheck">Leave this field blank</label>
+            <input
+              id="botcheck"
+              type="checkbox"
+              name="botcheck"
+              tabindex="-1"
+              autocomplete="off"
+              style="display: none;"
+            />
           </div>
           <div class="field">
             <label for="name">Your Name</label>
@@ -138,12 +150,61 @@
             <textarea id="message" name="message" rows="5" required></textarea>
           </div>
           <div>
-            <button class="btn btn-orange" type="submit">Send Message</button>
+            <button id="submit-btn" class="btn btn-orange" type="submit">
+              Send Message
+            </button>
           </div>
+          <p id="form-result" role="status" aria-live="polite" style="display: none; margin-top: 0.5rem;"></p>
         </form>
       </section>
     </main>
 
+    <script>
+      (function () {
+        const form = document.getElementById("contact-form");
+        const submitBtn = document.getElementById("submit-btn");
+        const result = document.getElementById("form-result");
+
+        form.addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const formData = new FormData(form);
+          const originalText = submitBtn.textContent;
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Sending...";
+          result.style.display = "none";
+
+          try {
+            const response = await fetch("https://api.web3forms.com/submit", {
+              method: "POST",
+              body: formData,
+            });
+            const data = await response.json();
+
+            result.style.display = "block";
+            if (response.ok && data.success) {
+              result.style.color = "#15803d";
+              result.textContent =
+                "Thank you! Your message has been sent—we'll get back to you soon.";
+              form.reset();
+            } else {
+              result.style.color = "#b91c1c";
+              result.textContent =
+                data.message || "Something went wrong. Please try again.";
+            }
+          } catch (error) {
+            result.style.display = "block";
+            result.style.color = "#b91c1c";
+            result.textContent =
+              "Network error—please check your connection and try again.";
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+          }
+        });
+      })();
+    </script>
+    
     <footer>
       <div class="container">
         <div class="footer-links">
